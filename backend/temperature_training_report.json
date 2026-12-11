@@ -1,0 +1,915 @@
+{
+  "training_run": {
+    "created_at_utc": "2026-10-28T13:52:33.917980+00:00",
+    "python_version": "3.12.10",
+    "scikit_learn_version": "1.9.1",
+    "dataset_path": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\processed\\urbanheat_weather_2025_processed.csv",
+    "dataset_sha256": "33c105290c81cad0b0c3b1c2c51442bebba913529bbd4bd67ee471daedd9daa8",
+    "preprocessing_report_path": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\processed\\preprocessing_report.json",
+    "input_row_count": 87600,
+    "city_count": 10,
+    "city_record_counts": {
+      "Satna": 8760,
+      "Delhi": 8760,
+      "Mumbai": 8760,
+      "Bengaluru": 8760,
+      "Ahmedabad": 8760,
+      "Hyderabad": 8760,
+      "Kolkata": 8760,
+      "Chennai": 8760,
+      "Jaipur": 8760,
+      "Bhopal": 8760
+    }
+  },
+  "target_definition": {
+    "column": "temperature_2m",
+    "unit": "degrees Celsius",
+    "horizon_hours": 6,
+    "alignment": "For each city, match issue row at t with temperature_2m at the exact timestamp t+6 hours.",
+    "issue_time_observations_assumed_available": true,
+    "not_production_validated_for_provider_forecast_inputs": true
+  },
+  "sample_accounting": {
+    "processed_input_rows": 87600,
+    "valid_input_target_pairs": 87540,
+    "excluded_boundary_rows": 60,
+    "excluded_boundary_rows_per_city": {
+      "Satna": 6,
+      "Delhi": 6,
+      "Mumbai": 6,
+      "Bengaluru": 6,
+      "Ahmedabad": 6,
+      "Hyderabad": 6,
+      "Kolkata": 6,
+      "Chennai": 6,
+      "Jaipur": 6,
+      "Bhopal": 6
+    },
+    "invalid_or_missing_feature_pairs_excluded": 0,
+    "invalid_or_missing_target_pairs_excluded": 0,
+    "weekly_baseline_pairs_unavailable_at_early_boundary": {
+      "train": 1680,
+      "validation": 0,
+      "test": 0
+    },
+    "splits_by_target_timestamp": {
+      "train": {
+        "sample_count": 58260,
+        "target_start": "2025-01-01T06:00:00",
+        "target_end": "2025-08-31T23:00:00",
+        "per_city": {
+          "Satna": 5826,
+          "Delhi": 5826,
+          "Mumbai": 5826,
+          "Bengaluru": 5826,
+          "Ahmedabad": 5826,
+          "Hyderabad": 5826,
+          "Kolkata": 5826,
+          "Chennai": 5826,
+          "Jaipur": 5826,
+          "Bhopal": 5826
+        }
+      },
+      "validation": {
+        "sample_count": 14640,
+        "target_start": "2025-09-01T00:00:00",
+        "target_end": "2025-10-31T23:00:00",
+        "per_city": {
+          "Satna": 1464,
+          "Delhi": 1464,
+          "Mumbai": 1464,
+          "Bengaluru": 1464,
+          "Ahmedabad": 1464,
+          "Hyderabad": 1464,
+          "Kolkata": 1464,
+          "Chennai": 1464,
+          "Jaipur": 1464,
+          "Bhopal": 1464
+        }
+      },
+      "test": {
+        "sample_count": 14640,
+        "target_start": "2025-11-01T00:00:00",
+        "target_end": "2025-12-31T23:00:00",
+        "per_city": {
+          "Satna": 1464,
+          "Delhi": 1464,
+          "Mumbai": 1464,
+          "Bengaluru": 1464,
+          "Ahmedabad": 1464,
+          "Hyderabad": 1464,
+          "Kolkata": 1464,
+          "Chennai": 1464,
+          "Jaipur": 1464,
+          "Bhopal": 1464
+        }
+      }
+    }
+  },
+  "split_strategy": {
+    "assignment_basis": "target timestamp in local Asia/Kolkata time",
+    "train": "2025-01-01 through 2025-08-31",
+    "validation": "2025-09-01 through 2025-10-31",
+    "test": "2025-11-01 through 2025-12-31",
+    "random_split_used": false,
+    "test_used_for_model_selection": false
+  },
+  "feature_policy": {
+    "issue_time_weather_features": [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "wind_speed_10m",
+      "precipitation",
+      "shortwave_radiation",
+      "direct_radiation"
+    ],
+    "apparent_temperature_excluded": "Excluded by design because it is a derived, redundant weather quantity; all predictors use issue-time values only.",
+    "future_weather_predictors_used": false,
+    "target_temperature_at_t_plus_6_used_as_feature": false,
+    "city_and_calendar_evaluation": "Linear regression evaluates weather-only, weather+city, weather+calendar, and weather+city+calendar. Random forest compares weather-only with weather+city+calendar.",
+    "calendar_features": [
+      "issue_hour_sin",
+      "issue_hour_cos",
+      "issue_day_of_year_sin",
+      "issue_day_of_year_cos",
+      "target_hour_sin",
+      "target_hour_cos",
+      "target_day_of_year_sin",
+      "target_day_of_year_cos"
+    ],
+    "leakage_checks": {
+      "target_timestamp_is_after_issue_time": true,
+      "all_weather_features_read_from_issue_time": true,
+      "no_target_row_fields_in_feature_dictionaries": true,
+      "validation_and_test_separated_by_target_timestamp": true
+    }
+  },
+  "candidate_models": [
+    {
+      "candidate_id": "linear_regression__weather_only",
+      "model": "linear_regression",
+      "feature_configuration": "weather_only",
+      "validation": {
+        "sample_count": 14640,
+        "metrics": {
+          "mae_c": 2.7963399065683467,
+          "rmse_c": 3.253542812532391,
+          "r2": 0.170124437640104
+        }
+      },
+      "transformed_feature_names": [
+        "direct_radiation",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "temperature_2m",
+        "wind_speed_10m"
+      ]
+    },
+    {
+      "candidate_id": "linear_regression__weather_plus_city",
+      "model": "linear_regression",
+      "feature_configuration": "weather_plus_city",
+      "validation": {
+        "sample_count": 14640,
+        "metrics": {
+          "mae_c": 2.7908910298275273,
+          "rmse_c": 3.2339239982582746,
+          "r2": 0.18010253711194935
+        }
+      },
+      "transformed_feature_names": [
+        "city=Ahmedabad",
+        "city=Bengaluru",
+        "city=Bhopal",
+        "city=Chennai",
+        "city=Delhi",
+        "city=Hyderabad",
+        "city=Jaipur",
+        "city=Kolkata",
+        "city=Mumbai",
+        "city=Satna",
+        "direct_radiation",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "temperature_2m",
+        "wind_speed_10m"
+      ]
+    },
+    {
+      "candidate_id": "linear_regression__weather_plus_calendar",
+      "model": "linear_regression",
+      "feature_configuration": "weather_plus_calendar",
+      "validation": {
+        "sample_count": 14640,
+        "metrics": {
+          "mae_c": 1.8137045013190178,
+          "rmse_c": 2.191523772098385,
+          "r2": 0.6234763187854093
+        }
+      },
+      "transformed_feature_names": [
+        "direct_radiation",
+        "issue_day_of_year_cos",
+        "issue_day_of_year_sin",
+        "issue_hour_cos",
+        "issue_hour_sin",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "target_day_of_year_cos",
+        "target_day_of_year_sin",
+        "target_hour_cos",
+        "target_hour_sin",
+        "temperature_2m",
+        "wind_speed_10m"
+      ]
+    },
+    {
+      "candidate_id": "linear_regression__weather_city_calendar",
+      "model": "linear_regression",
+      "feature_configuration": "weather_city_calendar",
+      "validation": {
+        "sample_count": 14640,
+        "metrics": {
+          "mae_c": 1.9219520890324253,
+          "rmse_c": 2.285966449807604,
+          "r2": 0.5903248433126607
+        }
+      },
+      "transformed_feature_names": [
+        "city=Ahmedabad",
+        "city=Bengaluru",
+        "city=Bhopal",
+        "city=Chennai",
+        "city=Delhi",
+        "city=Hyderabad",
+        "city=Jaipur",
+        "city=Kolkata",
+        "city=Mumbai",
+        "city=Satna",
+        "direct_radiation",
+        "issue_day_of_year_cos",
+        "issue_day_of_year_sin",
+        "issue_hour_cos",
+        "issue_hour_sin",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "target_day_of_year_cos",
+        "target_day_of_year_sin",
+        "target_hour_cos",
+        "target_hour_sin",
+        "temperature_2m",
+        "wind_speed_10m"
+      ]
+    },
+    {
+      "candidate_id": "random_forest__weather_only",
+      "model": "random_forest",
+      "feature_configuration": "weather_only",
+      "validation": {
+        "sample_count": 14640,
+        "metrics": {
+          "mae_c": 2.7141859166465365,
+          "rmse_c": 3.552665652278534,
+          "r2": 0.01051640435705925
+        }
+      },
+      "transformed_feature_names": [
+        "direct_radiation",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "temperature_2m",
+        "wind_speed_10m"
+      ]
+    },
+    {
+      "candidate_id": "random_forest__weather_city_calendar",
+      "model": "random_forest",
+      "feature_configuration": "weather_city_calendar",
+      "validation": {
+        "sample_count": 14640,
+        "metrics": {
+          "mae_c": 0.9973009975162587,
+          "rmse_c": 1.3895608412731328,
+          "r2": 0.8486246856497062
+        }
+      },
+      "transformed_feature_names": [
+        "city=Ahmedabad",
+        "city=Bengaluru",
+        "city=Bhopal",
+        "city=Chennai",
+        "city=Delhi",
+        "city=Hyderabad",
+        "city=Jaipur",
+        "city=Kolkata",
+        "city=Mumbai",
+        "city=Satna",
+        "direct_radiation",
+        "issue_day_of_year_cos",
+        "issue_day_of_year_sin",
+        "issue_hour_cos",
+        "issue_hour_sin",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "target_day_of_year_cos",
+        "target_day_of_year_sin",
+        "target_hour_cos",
+        "target_hour_sin",
+        "temperature_2m",
+        "wind_speed_10m"
+      ]
+    }
+  ],
+  "validation_baselines": {
+    "persistence": {
+      "sample_count": 14640,
+      "metrics": {
+        "mae_c": 3.062301912568306,
+        "rmse_c": 3.7641010835540953,
+        "r2": -0.11076574914373816
+      },
+      "per_city": {
+        "Satna": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.6611338797814206,
+            "rmse_c": 4.428295599050306,
+            "r2": -0.7485987348370948
+          }
+        },
+        "Delhi": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.7329234972677594,
+            "rmse_c": 4.410159656602163,
+            "r2": -0.09752167428975445
+          }
+        },
+        "Mumbai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.129303278688525,
+            "rmse_c": 2.828210975582333,
+            "r2": -0.38969226779524546
+          }
+        },
+        "Bengaluru": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.1881830601092895,
+            "rmse_c": 3.8124535292339377,
+            "r2": -1.0187036086200885
+          }
+        },
+        "Ahmedabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.220901639344262,
+            "rmse_c": 3.893621307375167,
+            "r2": -0.4270328300959676
+          }
+        },
+        "Hyderabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.710724043715847,
+            "rmse_c": 3.2625011776896313,
+            "r2": -0.7603823027308432
+          }
+        },
+        "Kolkata": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.5942622950819674,
+            "rmse_c": 3.1949563223367146,
+            "r2": -0.7106675204644686
+          }
+        },
+        "Chennai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.6336748633879785,
+            "rmse_c": 3.223764430572609,
+            "r2": -0.5470811114315841
+          }
+        },
+        "Jaipur": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.613114754098361,
+            "rmse_c": 4.371317341551222,
+            "r2": -0.3047933460693346
+          }
+        },
+        "Bhopal": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.138797814207651,
+            "rmse_c": 3.818201304565514,
+            "r2": -0.8183124621263176
+          }
+        }
+      }
+    },
+    "weekly_persistence": {
+      "sample_count": 14640,
+      "metrics": {
+        "mae_c": 3.3349453551912567,
+        "rmse_c": 4.162151050372898,
+        "r2": -0.3581120384004661
+      },
+      "per_city": {
+        "Satna": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.9041666666666663,
+            "rmse_c": 4.676645994680679,
+            "r2": -0.9502305099502366
+          }
+        },
+        "Delhi": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.2653005464480875,
+            "rmse_c": 5.205061376624317,
+            "r2": -0.5288194221432114
+          }
+        },
+        "Mumbai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.286065573770492,
+            "rmse_c": 3.2293353120072634,
+            "r2": -0.8118461500450083
+          }
+        },
+        "Bengaluru": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.254303278688524,
+            "rmse_c": 3.9067118579418687,
+            "r2": -1.119757611938021
+          }
+        },
+        "Ahmedabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.670560109289618,
+            "rmse_c": 4.580498129543783,
+            "r2": -0.9749311736920343
+          }
+        },
+        "Hyderabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.9515027322404372,
+            "rmse_c": 3.5933853164929146,
+            "r2": -1.1355670790291827
+          }
+        },
+        "Kolkata": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.740846994535519,
+            "rmse_c": 3.499978532330728,
+            "r2": -1.05289397483932
+          }
+        },
+        "Chennai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.9226775956284152,
+            "rmse_c": 3.535458557685941,
+            "r2": -0.8607069813985067
+          }
+        },
+        "Jaipur": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.029986338797814,
+            "rmse_c": 4.8711000934304955,
+            "r2": -0.6202094807340366
+          }
+        },
+        "Bhopal": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 3.324043715846994,
+            "rmse_c": 4.026166124392061,
+            "r2": -1.0217816603751375
+          }
+        }
+      }
+    },
+    "selection_note": "Baselines are reported for comparison and are not ML candidates."
+  },
+  "selection": {
+    "selected_candidate_id": "random_forest__weather_city_calendar",
+    "criterion": "Lowest validation MAE; validation RMSE breaks an exact MAE tie.",
+    "validation_tested_candidates_only": true,
+    "test_evaluated_after_selection": true,
+    "fixed_seed_reproducibility_check": {
+      "passed": true,
+      "method": "Refit selected candidate with the same training rows and seed; validation predictions matched to 1e-12."
+    }
+  },
+  "final_test": {
+    "selected_model": {
+      "sample_count": 14640,
+      "metrics": {
+        "mae_c": 0.9667478558436858,
+        "rmse_c": 1.292508209077788,
+        "r2": 0.9378997088200661
+      },
+      "per_city": {
+        "Satna": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 1.306677838568156,
+            "rmse_c": 1.6740835021050007,
+            "r2": 0.9074442518623552
+          }
+        },
+        "Delhi": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 1.001340590846995,
+            "rmse_c": 1.4239586752858833,
+            "r2": 0.9148583406382929
+          }
+        },
+        "Mumbai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 0.873402569275366,
+            "rmse_c": 1.1191815969039918,
+            "r2": 0.9162232145804359
+          }
+        },
+        "Bengaluru": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 1.0416985830938188,
+            "rmse_c": 1.4501470874822742,
+            "r2": 0.8347922234571248
+          }
+        },
+        "Ahmedabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 0.860549173822535,
+            "rmse_c": 1.1104120583027004,
+            "r2": 0.9324254635924437
+          }
+        },
+        "Hyderabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 0.7984665061771103,
+            "rmse_c": 1.0316461058809638,
+            "r2": 0.9218760079498017
+          }
+        },
+        "Kolkata": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 0.7906760679590601,
+            "rmse_c": 1.011746065120979,
+            "r2": 0.9381637000627666
+          }
+        },
+        "Chennai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 0.8523131317813187,
+            "rmse_c": 1.132517858046352,
+            "r2": 0.662611633410411
+          }
+        },
+        "Jaipur": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 1.1240414603630275,
+            "rmse_c": 1.4906852794437533,
+            "r2": 0.8941580350455409
+          }
+        },
+        "Bhopal": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 1.0183126365494704,
+            "rmse_c": 1.3016868954458165,
+            "r2": 0.9230055869520313
+          }
+        }
+      }
+    },
+    "persistence_baseline": {
+      "sample_count": 14640,
+      "metrics": {
+        "mae_c": 4.652903005464481,
+        "rmse_c": 5.562378444671725,
+        "r2": -0.15013304922273063
+      },
+      "per_city": {
+        "Satna": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 6.009289617486339,
+            "rmse_c": 7.002478093757373,
+            "r2": -0.6193945761284756
+          }
+        },
+        "Delhi": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.303483606557378,
+            "rmse_c": 6.084053217380053,
+            "r2": -0.5542946308969161
+          }
+        },
+        "Mumbai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.711543715846995,
+            "rmse_c": 5.639441389032061,
+            "r2": -1.127133495100836
+          }
+        },
+        "Bengaluru": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.124590163934426,
+            "rmse_c": 4.890274166216555,
+            "r2": -0.878766435013175
+          }
+        },
+        "Ahmedabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.135997267759563,
+            "rmse_c": 5.949788190196078,
+            "r2": -0.9400715498295624
+          }
+        },
+        "Hyderabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.38422131147541,
+            "rmse_c": 5.045463389984326,
+            "r2": -0.8686374966762402
+          }
+        },
+        "Kolkata": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.103415300546448,
+            "rmse_c": 4.730740361886784,
+            "r2": -0.35194390913167095
+          }
+        },
+        "Chennai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 1.9403005464480874,
+            "rmse_c": 2.4111081732163777,
+            "r2": -0.5292319968265038
+          }
+        },
+        "Jaipur": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.326775956284153,
+            "rmse_c": 6.2106707925947156,
+            "r2": -0.8372277095292711
+          }
+        },
+        "Bhopal": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.489412568306012,
+            "rmse_c": 6.325313983869537,
+            "r2": -0.8180688426164187
+          }
+        }
+      }
+    },
+    "weekly_persistence_baseline": {
+      "sample_count": 14640,
+      "metrics": {
+        "mae_c": 4.774098360655738,
+        "rmse_c": 5.6481023458582635,
+        "r2": -0.1858564817726407
+      },
+      "per_city": {
+        "Satna": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 6.13360655737705,
+            "rmse_c": 7.026596623493455,
+            "r2": -0.6305690998184996
+          }
+        },
+        "Delhi": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.602527322404371,
+            "rmse_c": 6.274783104256631,
+            "r2": -0.6532737695608783
+          }
+        },
+        "Mumbai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.672540983606558,
+            "rmse_c": 5.585098000226241,
+            "r2": -1.086335594359363
+          }
+        },
+        "Bengaluru": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.105737704918033,
+            "rmse_c": 4.84279364346903,
+            "r2": -0.842461002264363
+          }
+        },
+        "Ahmedabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.145013661202186,
+            "rmse_c": 5.993495449645226,
+            "r2": -0.968679850323136
+          }
+        },
+        "Hyderabad": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.359767759562842,
+            "rmse_c": 5.046243124556243,
+            "r2": -0.8692151061970064
+          }
+        },
+        "Kolkata": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 4.462431693989071,
+            "rmse_c": 5.072484167389318,
+            "r2": -0.5543250537914772
+          }
+        },
+        "Chennai": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 2.2166666666666663,
+            "rmse_c": 2.696992860910699,
+            "r2": -0.9133727285317232
+          }
+        },
+        "Jaipur": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.520081967213115,
+            "rmse_c": 6.384100169379988,
+            "r2": -0.9412673651428829
+          }
+        },
+        "Bhopal": {
+          "sample_count": 1464,
+          "metrics": {
+            "mae_c": 5.5226092896174865,
+            "rmse_c": 6.3617222167304295,
+            "r2": -0.8390585278803016
+          }
+        }
+      }
+    },
+    "per_city_results_included": true
+  },
+  "saved_model": {
+    "path": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\backend\\temperature_model.pkl",
+    "target": "temperature_2m at issue_time + 6 hours, degrees Celsius",
+    "feature_names": [
+      "city=Ahmedabad",
+      "city=Bengaluru",
+      "city=Bhopal",
+      "city=Chennai",
+      "city=Delhi",
+      "city=Hyderabad",
+      "city=Jaipur",
+      "city=Kolkata",
+      "city=Mumbai",
+      "city=Satna",
+      "direct_radiation",
+      "issue_day_of_year_cos",
+      "issue_day_of_year_sin",
+      "issue_hour_cos",
+      "issue_hour_sin",
+      "precipitation",
+      "relative_humidity_2m",
+      "shortwave_radiation",
+      "target_day_of_year_cos",
+      "target_day_of_year_sin",
+      "target_hour_cos",
+      "target_hour_sin",
+      "temperature_2m",
+      "wind_speed_10m"
+    ],
+    "configuration": {
+      "artifact_format_version": 1,
+      "target": "temperature_2m at issue_time + 6 hours, degrees Celsius",
+      "horizon_hours": 6,
+      "timestamp_semantics": "Naive local Asia/Kolkata wall-clock timestamps; no UTC conversion or hour shifting.",
+      "feature_configuration": "weather_city_calendar",
+      "input_weather_features": [
+        "temperature_2m",
+        "relative_humidity_2m",
+        "wind_speed_10m",
+        "precipitation",
+        "shortwave_radiation",
+        "direct_radiation"
+      ],
+      "city_feature_included": true,
+      "calendar_feature_names": [
+        "issue_hour_sin",
+        "issue_hour_cos",
+        "issue_day_of_year_sin",
+        "issue_day_of_year_cos",
+        "target_hour_sin",
+        "target_hour_cos",
+        "target_day_of_year_sin",
+        "target_day_of_year_cos"
+      ],
+      "transformed_feature_names": [
+        "city=Ahmedabad",
+        "city=Bengaluru",
+        "city=Bhopal",
+        "city=Chennai",
+        "city=Delhi",
+        "city=Hyderabad",
+        "city=Jaipur",
+        "city=Kolkata",
+        "city=Mumbai",
+        "city=Satna",
+        "direct_radiation",
+        "issue_day_of_year_cos",
+        "issue_day_of_year_sin",
+        "issue_hour_cos",
+        "issue_hour_sin",
+        "precipitation",
+        "relative_humidity_2m",
+        "shortwave_radiation",
+        "target_day_of_year_cos",
+        "target_day_of_year_sin",
+        "target_hour_cos",
+        "target_hour_sin",
+        "temperature_2m",
+        "wind_speed_10m"
+      ],
+      "model_class": "RandomForestRegressor",
+      "model_parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "issue_time_observations_assumed_available": true,
+      "apparent_temperature_used": false,
+      "random_state": 42
+    },
+    "reload_test": {
+      "passed": true,
+      "sample_input_city": "Ahmedabad",
+      "sample_input_issue_timestamp": "2025-10-31T18:00:00",
+      "sample_prediction_c": 23.689963888888894,
+      "unit": "degrees Celsius"
+    }
+  },
+  "limitations": [
+    "Only one calendar year of data is available; performance may not generalize across years or unusual seasons.",
+    "The historical archive is used as issue-time weather. Production availability and provider-forecast inputs were not validated.",
+    "The model predicts city-level point temperature, not neighborhood microclimate or heat-risk category.",
+    "The fixed chronological test period is two months and has no independent second-year evaluation.",
+    "Model selection uses validation MAE; test results are for final reporting only."
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "pipeline": {
+    "name": "UrbanHeatAI weather data preprocessing",
+    "version": 1,
+    "processed_at_utc": "2026-10-28T13:12:06.236104+00:00"
+  },
+  "files": {
+    "raw": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\raw\\urbanheat_weather_2025.csv",
+    "task3_validation_report": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\raw\\dataset_validation_report.json",
+    "processed": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\processed\\urbanheat_weather_2025_processed.csv",
+    "report": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\processed\\preprocessing_report.json",
+    "raw_sha256_before": "dd0325611b8f9c44ac588878c6b26f70cd9c2b425b7a0d0fbcb1bc9efdaeaae5",
+    "raw_sha256_after": "dd0325611b8f9c44ac588878c6b26f70cd9c2b425b7a0d0fbcb1bc9efdaeaae5",
+    "raw_unchanged": true
+  },
+  "dataset_period": {
+    "expected_start_local": "2025-01-01T00:00",
+    "expected_end_local": "2025-12-31T23:00",
+    "expected_timezone": "Asia/Kolkata",
+    "timestamp_semantics": "Source timestamps are naive local wall-clock times. Their declared IANA timezone is attached for validation and feature derivation; timestamps are not converted to UTC or shifted."
+  },
+  "row_counts": {
+    "input": 87600,
+    "output": 87600,
+    "removed": 0,
+    "source_observation_values_changed": 0,
+    "derived_feature_columns_added": 3,
+    "expected_input": 87600,
+    "expected_output": 87600
+  },
+  "columns": {
+    "input": [
+      "city",
+      "latitude",
+      "longitude",
+      "timezone",
+      "timestamp",
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "wind_speed_10m",
+      "precipitation",
+      "shortwave_radiation",
+      "direct_radiation"
+    ],
+    "output": [
+      "city",
+      "latitude",
+      "longitude",
+      "timestamp",
+      "timezone",
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "wind_speed_10m",
+      "precipitation",
+      "shortwave_radiation",
+      "direct_radiation",
+      "hour",
+      "month",
+      "day_of_year"
+    ],
+    "input_columns_not_used_in_output": [],
+    "retained_identifiers": [
+      "city",
+      "latitude",
+      "longitude",
+      "timestamp",
+      "timezone"
+    ],
+    "retained_weather_features": [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "wind_speed_10m",
+      "precipitation",
+      "shortwave_radiation",
+      "direct_radiation"
+    ],
+    "derived_features": {
+      "hour": "Local hour of day (0-23), derived from timestamp and row timezone.",
+      "month": "Local calendar month (1-12), derived from timestamp and row timezone.",
+      "day_of_year": "Local ordinal day in year (1-365/366), derived from timestamp and row timezone."
+    }
+  },
+  "data_types": {
+    "city": "string",
+    "latitude": "float",
+    "longitude": "float",
+    "timestamp": "ISO 8601 local wall-clock datetime string",
+    "timezone": "IANA timezone string",
+    "temperature_2m": "float or missing",
+    "relative_humidity_2m": "float or missing",
+    "apparent_temperature": "float or missing",
+    "wind_speed_10m": "float or missing",
+    "precipitation": "float or missing",
+    "shortwave_radiation": "float or missing",
+    "direct_radiation": "float or missing",
+    "hour": "integer or missing",
+    "month": "integer or missing",
+    "day_of_year": "integer or missing"
+  },
+  "missing_values": {
+    "input": {
+      "city": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "timestamp": 0,
+      "timezone": 0,
+      "temperature_2m": 0,
+      "relative_humidity_2m": 0,
+      "apparent_temperature": 0,
+      "wind_speed_10m": 0,
+      "precipitation": 0,
+      "shortwave_radiation": 0,
+      "direct_radiation": 0
+    },
+    "output": {
+      "city": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "timestamp": 0,
+      "timezone": 0,
+      "temperature_2m": 0,
+      "relative_humidity_2m": 0,
+      "apparent_temperature": 0,
+      "wind_speed_10m": 0,
+      "precipitation": 0,
+      "shortwave_radiation": 0,
+      "direct_radiation": 0,
+      "hour": 0,
+      "month": 0,
+      "day_of_year": 0
+    }
+  },
+  "duplicate_counts": {
+    "input": 0,
+    "output": 0,
+    "handling": "Duplicates are reported and retained; no rows are silently removed."
+  },
+  "task3_validation_report_comparison": {
+    "report_path": "C:\\Users\\bandn\\OneDrive\\Desktop\\UrbanHeatAI\\data\\raw\\dataset_validation_report.json",
+    "available": true,
+    "matches_raw_csv": true,
+    "checks": {
+      "row_count": true,
+      "city_record_counts": true,
+      "duplicate_count": true,
+      "missing_value_counts": true,
+      "period": true
+    }
+  },
+  "invalid_value_checks": {
+    "missing_values_per_column": {
+      "city": 0,
+      "latitude": 0,
+      "longitude": 0,
+      "timestamp": 0,
+      "timezone": 0,
+      "temperature_2m": 0,
+      "relative_humidity_2m": 0,
+      "apparent_temperature": 0,
+      "wind_speed_10m": 0,
+      "precipitation": 0,
+      "shortwave_radiation": 0,
+      "direct_radiation": 0
+    },
+    "invalid_values_per_column": {},
+    "suspicious_values_per_column": {},
+    "suspicious_value_examples": [],
+    "duplicate_city_timestamp_combinations": 0,
+    "unknown_cities": [],
+    "city_timezones": {
+      "Ahmedabad": [
+        "Asia/Kolkata"
+      ],
+      "Bengaluru": [
+        "Asia/Kolkata"
+      ],
+      "Bhopal": [
+        "Asia/Kolkata"
+      ],
+      "Chennai": [
+        "Asia/Kolkata"
+      ],
+      "Delhi": [
+        "Asia/Kolkata"
+      ],
+      "Hyderabad": [
+        "Asia/Kolkata"
+      ],
+      "Jaipur": [
+        "Asia/Kolkata"
+      ],
+      "Kolkata": [
+        "Asia/Kolkata"
+      ],
+      "Mumbai": [
+        "Asia/Kolkata"
+      ],
+      "Satna": [
+        "Asia/Kolkata"
+      ]
+    },
+    "examples_limited_to": 20,
+    "examples": [],
+    "broad_physical_bounds": {
+      "latitude": [
+        -90.0,
+        90.0
+      ],
+      "longitude": [
+        -180.0,
+        180.0
+      ],
+      "temperature_2m": [
+        -90.0,
+        60.0
+      ],
+      "relative_humidity_2m": [
+        0.0,
+        100.0
+      ],
+      "apparent_temperature": [
+        -90.0,
+        70.0
+      ],
+      "wind_speed_10m": [
+        0.0,
+        300.0
+      ],
+      "precipitation": [
+        0.0,
+        1000.0
+      ],
+      "shortwave_radiation": [
+        0.0,
+        2000.0
+      ],
+      "direct_radiation": [
+        0.0,
+        2000.0
+      ]
+    },
+    "suspicious_value_rules": {
+      "wind_speed_10m": {
+        "upper_bound": 100.0,
+        "reason": "Hourly wind speed above 100 km/h is unusually high; retain and review."
+      },
+      "precipitation": {
+        "upper_bound": 200.0,
+        "reason": "Hourly precipitation above 200 mm is unusually high; retain and review."
+      },
+      "shortwave_radiation": {
+        "upper_bound": 1400.0,
+        "reason": "Hourly shortwave radiation above 1400 W/m² is unusually high; retain and review."
+      },
+      "direct_radiation": {
+        "upper_bound": 1400.0,
+        "reason": "Hourly direct radiation above 1400 W/m² is unusually high; retain and review."
+      }
+    },
+    "handling": "Numeric source text is preserved verbatim in the processed CSV. Non-numeric/non-finite values are recorded as invalid and retained verbatim. Values outside broad physical bounds or above suspicious review thresholds are recorded and retained, not clipped, imputed, or removed."
+  },
+  "per_city": {
+    "Satna": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Delhi": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Mumbai": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Bengaluru": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Ahmedabad": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Hyderabad": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Kolkata": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Chennai": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Jaipur": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    },
+    "Bhopal": {
+      "row_count": 8760,
+      "unique_timestamp_count": 8760,
+      "expected_row_count": 8760,
+      "observed_start": "2025-01-01T00:00+05:30",
+      "observed_end": "2025-12-31T23:00+05:30",
+      "expected_start_local": "2025-01-01T00:00",
+      "expected_end_local": "2025-12-31T23:00",
+      "missing_expected_hours": 0,
+      "timestamps_outside_expected_period": [],
+      "hourly_continuous": true,
+      "input_row_count": 8760,
+      "output_row_count": 8760
+    }
+  },
+  "unexpected_city_values": [],
+  "row_changes": {
+    "removed_rows": 0,
+    "changed_source_observation_values": 0,
+    "changed_source_identifiers": 0,
+    "duplicate_removal_policy": "No deduplication performed; duplicates remain visible for review.",
+    "missing_value_strategy": "No imputation; missing values remain missing.",
+    "derived_columns_added": [
+      "hour",
+      "month",
+      "day_of_year"
+    ]
+  },
+  "prediction_target": {
+    "defined": false,
+    "target_column": null,
+    "issue": "The inspected project describes itself as rule-based and explicitly states there is no ML model; no prediction target is defined. No target column was guessed or created.",
+    "leakage_note": "Only same-row calendar features are derived. No target, lag, rolling, or future-weather feature is created. For any future-ahead prediction, weather inputs must be shifted to the prediction time and validated against the agreed target before model training."
+  },
+  "limitations": [
+    "This pipeline validates and formats the observation dataset; it does not train or evaluate a model.",
+    "The project prediction target and forecast horizon remain undefined.",
+    "Broad physical bounds flag impossible-looking values but do not determine statistical outliers."
+  ],
+  "output_checks": {
+    "csv_reopened_and_parsed": true,
+    "report_output_rows_match_csv": true,
+    "output_city_counts_match_input": true,
+    "input_and_output_rows_match": true,
+    "raw_dataset_unchanged": true,
+    "all_expected_cities_present": true,
+    "expected_total_record_count": true,
+    "complete_expected_hourly_coverage": true,
+    "suspicious_values_retained": true
+  }
+}

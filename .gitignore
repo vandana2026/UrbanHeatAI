@@ -1,4 +1,49 @@
+
+# Python
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated test and API artifacts
+heatmap-openapi-check.json
+# Large generated database (exceeds GitHub's 100 MB file limit)
+data/processed/geonames_IN.sqlite3
+
+# Local archive and generated report
+frontend.zip
+backend_full_code_report.txt
+
+# Pytest cache
+.pytest_cache/
+
+# Exclude unused nested frontend copy
+/frontend/frontend/
+
+# Large model and database files
+/backend/temperature_model.pkl
+/data/processed/geonames_IN.sqlite3
